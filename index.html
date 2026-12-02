@@ -246,46 +246,52 @@
                         <span class="text-xs font-semibold text-indigo-700 bg-white px-2.5 py-1 rounded-lg border border-indigo-200">مرتبط با ستون ۱ و ۲</span>
                     </div>
                     <div class="p-5 space-y-4">
-                        <div class="relative">
-                            <div class="flex items-center justify-between bg-slate-800 text-slate-300 px-4 py-2 rounded-t-xl text-xs">
-                                <span class="font-mono" dir="ltr">Terminal Input</span>
-                                <button onclick="copyCode(this, 'test-code-1')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white transition cursor-pointer">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                                    <span>کپی دستور</span>
-                                </button>
-                            </div>
-                            <pre id="test-code-1" dir="ltr" class="font-mono text-xs sm:text-sm bg-slate-900 text-emerald-300 p-4 rounded-b-xl overflow-x-auto leading-relaxed">FORMULA 2 ^ 3 ^ 2 - 8 / 4 / 2
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <!-- ورودی -->
+                            <div class="flex flex-col">
+                                <div class="flex items-center justify-between bg-slate-800 text-slate-300 px-4 py-2 rounded-t-xl text-xs">
+                                    <span class="font-mono" dir="ltr">Terminal Input</span>
+                                    <button onclick="copyCode(this, 'test-code-1')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white transition cursor-pointer">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                        <span>کپی دستور</span>
+                                    </button>
+                                </div>
+                                <pre id="test-code-1" dir="ltr" class="font-mono text-xs sm:text-sm bg-slate-900 text-emerald-300 p-4 rounded-b-xl overflow-x-auto leading-relaxed flex-1">FORMULA 2 ^ 3 ^ 2 - 8 / 4 / 2
 OPEN 1 parent=0 visits=0 idle=0</pre>
+                            </div>
+
+                            <!-- خروجی مورد انتظار -->
+                            <div class="flex flex-col">
+                                <div class="flex items-center justify-between bg-emerald-900 text-emerald-100 px-4 py-2 rounded-t-xl text-xs">
+                                    <span class="font-sans font-bold">خروجی مورد انتظار</span>
+                                    <span class="font-mono text-emerald-300/80" dir="ltr">Expected Output</span>
+                                </div>
+                                <pre dir="ltr" class="font-mono text-xs sm:text-sm bg-slate-950 text-slate-100 p-4 rounded-b-xl overflow-x-auto leading-relaxed flex-1 border border-t-0 border-emerald-900/40">Formula accepted.
+  preorder : - ^ 2 ^ 3 2 / / 8 4 2
+  inorder  : ((2 ^ (3 ^ 2)) - ((8 / 4) / 2))
+  postorder: 2 3 2 ^ ^ 8 4 / 2 / -
+Opened T1 (score 511)</pre>
+                            </div>
                         </div>
 
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-sm">
-                            <div class="bg-emerald-50/60 border border-emerald-200/70 rounded-xl p-4">
-                                <div class="font-bold text-emerald-900 mb-2">خروجی مورد انتظار:</div>
-                                <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
-                                    <li>امتیاز تب <span class="font-mono font-bold">T1</span> باید دقیقاً <strong class="text-emerald-700 font-mono text-base">511</strong> باشد (<span class="font-mono text-xs" dir="ltr">512 - 1 = 511</span>).</li>
-                                    <li>میان‌ترتیب (Inorder): <br><code dir="ltr" class="font-mono text-xs bg-white px-2 py-1 rounded border border-emerald-200 inline-block mt-1">((2 ^ (3 ^ 2)) - ((8 / 4) / 2))</code></li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-                                <div class="font-bold text-ink mb-2">جدول عیب‌یابی سریع (در ۳ ثانیه):</div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                                    <div class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
-                                        <span class="font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">511</span>
-                                        <span class="text-slate-700">هر دو قانون کاملاً درست</span>
-                                    </div>
-                                    <div class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
-                                        <span class="font-mono font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">63</span>
-                                        <span class="text-slate-700">توان اشتباه (چپ‌شرکت‌پذیر)</span>
-                                    </div>
-                                    <div class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
-                                        <span class="font-mono font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">508</span>
-                                        <span class="text-slate-700">تقسیم اشتباه (راست‌شرکت‌پذیر)</span>
-                                    </div>
-                                    <div class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
-                                        <span class="font-mono font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded">60</span>
-                                        <span class="text-slate-700">هر دو قانون اشتباه</span>
-                                    </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <div class="font-bold text-ink text-sm mb-2.5">جدول عیب‌یابی سریع (در ۳ ثانیه):</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+                                <div class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                                    <span class="font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">511</span>
+                                    <span class="text-slate-700">هر دو قانون کاملاً درست</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                                    <span class="font-mono font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">63</span>
+                                    <span class="text-slate-700">توان اشتباه (چپ‌شرکت‌پذیر)</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                                    <span class="font-mono font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">508</span>
+                                    <span class="text-slate-700">تقسیم اشتباه (راست‌شرکت‌پذیر)</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                                    <span class="font-mono font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded">60</span>
+                                    <span class="text-slate-700">هر دو قانون اشتباه</span>
                                 </div>
                             </div>
                         </div>
@@ -302,22 +308,37 @@ OPEN 1 parent=0 visits=0 idle=0</pre>
                         <span class="text-xs font-semibold text-indigo-700 bg-white px-2.5 py-1 rounded-lg border border-indigo-200">مرتبط با ستون ۱ و ۲</span>
                     </div>
                     <div class="p-5 space-y-4">
-                        <div class="relative">
-                            <div class="flex items-center justify-between bg-slate-800 text-slate-300 px-4 py-2 rounded-t-xl text-xs">
-                                <span class="font-mono" dir="ltr">Terminal Input</span>
-                                <button onclick="copyCode(this, 'test-code-2')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white transition cursor-pointer">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                                    <span>کپی دستور</span>
-                                </button>
-                            </div>
-                            <pre id="test-code-2" dir="ltr" class="font-mono text-xs sm:text-sm bg-slate-900 text-emerald-300 p-4 rounded-b-xl overflow-x-auto leading-relaxed">FORMULA 3 * -2 + 10
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <!-- ورودی -->
+                            <div class="flex flex-col">
+                                <div class="flex items-center justify-between bg-slate-800 text-slate-300 px-4 py-2 rounded-t-xl text-xs">
+                                    <span class="font-mono" dir="ltr">Terminal Input</span>
+                                    <button onclick="copyCode(this, 'test-code-2')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white transition cursor-pointer">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                        <span>کپی دستور</span>
+                                    </button>
+                                </div>
+                                <pre id="test-code-2" dir="ltr" class="font-mono text-xs sm:text-sm bg-slate-900 text-emerald-300 p-4 rounded-b-xl overflow-x-auto leading-relaxed flex-1">FORMULA 3 * -2 + 10
 OPEN 1 parent=0 visits=0 idle=0</pre>
+                            </div>
+
+                            <!-- خروجی مورد انتظار -->
+                            <div class="flex flex-col">
+                                <div class="flex items-center justify-between bg-emerald-900 text-emerald-100 px-4 py-2 rounded-t-xl text-xs">
+                                    <span class="font-sans font-bold">خروجی مورد انتظار</span>
+                                    <span class="font-mono text-emerald-300/80" dir="ltr">Expected Output</span>
+                                </div>
+                                <pre dir="ltr" class="font-mono text-xs sm:text-sm bg-slate-950 text-slate-100 p-4 rounded-b-xl overflow-x-auto leading-relaxed flex-1 border border-t-0 border-emerald-900/40">Formula accepted.
+  preorder : + * 3 neg 2 10
+  inorder  : ((3 * (-2)) + 10)
+  postorder: 3 2 neg * 10 +
+Opened T1 (score 4)</pre>
+                            </div>
                         </div>
-                        <div class="bg-emerald-50/60 border border-emerald-200/70 rounded-xl p-4 text-sm text-slate-700">
-                            <ul class="space-y-1.5 list-disc list-inside">
-                                <li>امتیاز تب <span class="font-mono font-bold">T1</span> باید دقیقاً <strong class="text-emerald-700 font-mono text-base">4</strong> باشد.</li>
-                                <li>در پیمایش‌ها، قرینه عدد ۲ باید با گره تک‌فرزند <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">neg</code> نمایش داده شود (مثلاً پیش‌ترتیب: <code dir="ltr" class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">+ * 3 neg 2 10</code>).</li>
-                            </ul>
+
+                        <div class="bg-emerald-50/60 border border-emerald-200/70 rounded-xl p-3.5 text-sm text-slate-700">
+                            <span class="font-bold text-emerald-900">نکته:</span>
+                            امتیاز تب <span class="font-mono font-bold">T1</span> باید دقیقاً <strong class="text-emerald-700 font-mono">4</strong> باشد و قرینه عدد ۲ در پیمایش‌ها به‌صورت گره تک‌فرزند <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">neg</code> نمایش داده شود.
                         </div>
                     </div>
                 </div>
@@ -327,50 +348,72 @@ OPEN 1 parent=0 visits=0 idle=0</pre>
                     <div class="bg-indigo-50/70 px-5 py-3.5 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5">
                             <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">تست ۳</span>
-                            <h3 class="font-bold text-ink text-sm sm:text-base">سناریوی کامل هیپ، CLOSE، BOOST، IDLE و تب مسدود (نمونه ۱ سند)</h3>
+                            <h3 class="font-bold text-ink text-sm sm:text-base">سناریوی کامل و فشرده (هیپ، CLOSE، BOOST، IDLE و تب مسدود)</h3>
                         </div>
                         <span class="text-xs font-semibold text-indigo-700 bg-white px-2.5 py-1 rounded-lg border border-indigo-200">مرتبط با ستون ۳، ۴، ۵ و ۶</span>
                     </div>
-                    <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
-                        <div class="lg:col-span-6">
-                            <div class="flex items-center justify-between bg-slate-800 text-slate-300 px-4 py-2 rounded-t-xl text-xs">
-                                <span class="font-mono" dir="ltr">Terminal Input</span>
-                                <button onclick="copyCode(this, 'test-code-3')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white transition cursor-pointer">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                                    <span>کپی کل سناریو</span>
-                                </button>
-                            </div>
-                            <pre id="test-code-3" dir="ltr" class="font-mono text-xs bg-slate-900 text-emerald-300 p-4 rounded-b-xl overflow-x-auto leading-relaxed">FORMULA visits * 3 - idle
+                    <div class="p-5 space-y-4">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <!-- ورودی -->
+                            <div class="flex flex-col">
+                                <div class="flex items-center justify-between bg-slate-800 text-slate-300 px-4 py-2 rounded-t-xl text-xs">
+                                    <span class="font-mono" dir="ltr">Terminal Input</span>
+                                    <button onclick="copyCode(this, 'test-code-3')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white transition cursor-pointer">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                        <span>کپی کل سناریو</span>
+                                    </button>
+                                </div>
+                                <pre id="test-code-3" dir="ltr" class="font-mono text-xs bg-slate-900 text-emerald-300 p-4 rounded-b-xl overflow-x-auto leading-relaxed flex-1">FORMULA visits * 3 - idle
 OPEN 1 parent=0 visits=1 idle=20
 OPEN 2 parent=1 visits=3 idle=4
-OPEN 3 parent=0 visits=2 idle=30
-OPEN 4 parent=0 visits=4 idle=10
-CLOSE 4
+OPEN 3 parent=0 visits=2 idle=10
 CLOSE 3
-OPEN 5 parent=0 visits=1 idle=40
-BOOST 5 50
-IDLE 10
+BOOST 2 10
+IDLE 5
 LIST
-SUSPEND 2
-LIST
-OPEN 6 parent=5 visits=2 idle=1
-SUSPEND 5
+SUSPEND 3
 END</pre>
+                            </div>
+
+                            <!-- خروجی مورد انتظار -->
+                            <div class="flex flex-col">
+                                <div class="flex items-center justify-between bg-emerald-900 text-emerald-100 px-4 py-2 rounded-t-xl text-xs">
+                                    <span class="font-sans font-bold">خروجی مورد انتظار</span>
+                                    <span class="font-mono text-emerald-300/80" dir="ltr">Expected Output</span>
+                                </div>
+                                <pre dir="ltr" class="font-mono text-xs bg-slate-950 text-slate-100 p-4 rounded-b-xl overflow-x-auto leading-relaxed flex-1 border border-t-0 border-emerald-900/40">Formula accepted.
+  preorder : - * visits 3 idle
+  inorder  : ((visits * 3) - idle)
+  postorder: visits 3 * idle -
+Opened T1 (score -17)
+Opened T2 (score 5)
+Opened T3 (score -4)
+Closed T3
+Boosted T2: score 5 -> 15
+Idle time advanced by 5 minutes
+Active:    T1 score=-22 parent=0 | T2 score=10 parent=1
+Suspended: none
+Suspend 1: T2 (score 10)
+Suspend 2: T1 (score -22)
+No more active tabs
+Session ended.</pre>
+                            </div>
                         </div>
-                        <div class="lg:col-span-6 flex flex-col justify-center bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm">
-                            <div class="font-bold text-ink mb-3">نکات کلیدی برای چک کردن در این تست:</div>
-                            <ul class="space-y-3 text-slate-700">
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm">
+                            <div class="font-bold text-ink mb-2.5">نکات کلیدی برای چک کردن در این تست:</div>
+                            <ul class="space-y-2 text-slate-700">
                                 <li class="flex items-start gap-2">
                                     <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">۱</span>
-                                    <span>پس از <code class="font-mono text-xs bg-white px-1 rounded border">BOOST 5 50</code> و <code class="font-mono text-xs bg-white px-1 rounded border">IDLE 10</code>، امتیاز تب‌ها باید این‌گونه باشد: <strong dir="ltr" class="font-mono text-ink">T1=-27 | T2=-5 | T5=3</strong> (نشانه حفظ شدن bonus).</span>
+                                    <span>پس از <code class="font-mono text-xs bg-white px-1 rounded border">BOOST 2 10</code> و <code class="font-mono text-xs bg-white px-1 rounded border">IDLE 5</code>، امتیازها باید <strong dir="ltr" class="font-mono text-ink">T1=-22</strong> و <strong dir="ltr" class="font-mono text-ink">T2=10</strong> باشد (نشانه حفظ شدن bonus در محاسبه مجدد).</span>
                                 </li>
                                 <li class="flex items-start gap-2">
                                     <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">۲</span>
-                                    <span>در <code class="font-mono text-xs bg-white px-1 rounded border">SUSPEND 2</code>: با اینکه T1 امتیاز کمتری (-27) دارد، ولی چون فرزند فعال (T2) دارد مسدود است؛ پس باید <strong>اول T2 و بعد T1</strong> تعلیق شود.</span>
+                                    <span>در <code class="font-mono text-xs bg-white px-1 rounded border">SUSPEND 3</code>: با اینکه T1 امتیاز کمتری (<code dir="ltr" class="font-mono text-xs bg-white px-1 rounded border">-22</code>) دارد، چون فرزند فعال (<code class="font-mono text-xs bg-white px-1 rounded border">T2</code>) دارد مسدود است؛ پس اول <strong>T2</strong> و بعد <strong>T1</strong> تعلیق می‌شوند.</span>
                                 </li>
                                 <li class="flex items-start gap-2">
                                     <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">۳</span>
-                                    <span>در <code class="font-mono text-xs bg-white px-1 rounded border">SUSPEND 5</code>: اول <strong>T6</strong> و بعد <strong>T5</strong> تعلیق می‌شوند و سپس پیام <code dir="ltr" class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">No more active tabs</code> چاپ می‌شود.</span>
+                                    <span>پس از تعلیق هر دو تب، چون تب فعالی باقی نمانده، پیام <code dir="ltr" class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">No more active tabs</code> چاپ می‌شود.</span>
                                 </li>
                             </ul>
                         </div>
