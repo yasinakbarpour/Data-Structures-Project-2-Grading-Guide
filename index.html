@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راهنمای نمره‌دهی پروژه دوم ساختمان داده | TabFlow-Suspend</title>
+    
+    <!-- فونت‌های فارسی Vazirmatn و مونو JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        warmBorder: '#E7E2D8',
+                        ink: '#1E293B',
+                        accent: '#B45309',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1E293B;
+        }
+        /* استایل اسکرول‌بار لطیف */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D6CFC2;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B4A997;
+        }
+        /* استایل اختصاصی چاپ / ذخیره PDF */
+        @media print {
+            body {
+                background-color: #FFFFFF !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-break-avoid {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .shadow-sm, .shadow-md {
+                box-shadow: none !important;
+            }
+            pre {
+                border: 1px solid #cbd5e1 !important;
+                background-color: #f8fafc !important;
+                color: #0f172a !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-200 selection:text-ink">
+
+    <!-- هدر اصلی صفحه -->
+    <header class="bg-white border-b border-warmBorder">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-accent text-xs font-bold mb-3">
+                        <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+                        مرجع یکپارچه دستیاران آموزشی 
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+                        راهنمای نمره‌دهی پروژه دوم ساختمان داده
+                        <span class="font-mono text-accent font-semibold text-xl sm:text-2xl inline-block mt-1 sm:mt-0" dir="ltr">(TabFlow-Suspend)</span>
+                    </h1>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        چارچوب استاندارد ارزیابی، تست‌های سریع اجرایی و ریز بارم‌بندی ۱۲ ستون شیت نمره‌دهی برای ارائه.
+                    </p>
+                </div>
+
+                <!-- دکمه چاپ / ذخیره PDF -->
+                <div class="no-print shrink-0">
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ink hover:bg-slate-800 text-white text-sm font-medium transition shadow-sm cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        چاپ / ذخیره PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- بج‌های خلاصه (Summary Badges) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6 pt-6 border-t border-warmBorder/70">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-blue-50/70 border border-blue-100">
+                    <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm shrink-0">۱۰۰</div>
+                    <div>
+                        <div class="text-xs text-slate-500">بخش اصلی</div>
+                        <div class="text-sm font-bold text-ink">۸ ستون (۱۰۰ نمره)</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm shrink-0">+۳۰</div>
+                    <div>
+                        <div class="text-xs text-slate-500">بخش امتیازی</div>
+                        <div class="text-sm font-bold text-ink">حداکثر ۳۰ نمره</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-amber-50/70 border border-amber-100">
+                    <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500">نحوه تصحیح</div>
+                        <div class="text-sm font-bold text-ink">دستی و حضوری</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 border border-slate-200">
+                    <div class="w-9 h-9 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500">استفاده از هوش مصنوعی</div>
+                        <div class="text-sm font-bold text-ink">مجاز (ملاک: درک کد)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- نوار ناوبری چسبان و جستجوی سریع -->
+    <nav class="no-print sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-warmBorder shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <!-- لینک‌های پرش سریع -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 text-xs sm:text-sm font-medium">
+                <a href="#policies" class="px-3 py-1.5 rounded-lg bg-white border border-warmBorder text-slate-700 hover:border-amber-400 hover:text-accent transition whitespace-nowrap">قوانین کلی</a>
+                <a href="#quick-tests" class="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800 hover:bg-indigo-100 transition whitespace-nowrap">تست‌های سریع اجرایی</a>
+                <a href="#core-rubric" class="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 hover:bg-blue-100 transition whitespace-nowrap">بخش اصلی (۱۰۰)</a>
+                <a href="#bonus-rubric" class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 transition whitespace-nowrap">بخش امتیازی (۳۰)</a>
+                <a href="#penalty-rubric" class="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 hover:bg-rose-100 transition whitespace-nowrap">عدم تسلط (منفی)</a>
+            </div>
+
+            <!-- جعبه جستجو -->
+            <div class="relative w-full lg:w-72 shrink-0">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="جستجوی سریع (مثلاً heapify، neg، CLOSE)..." 
+                    class="w-full pr-9 pl-8 py-1.5 rounded-xl bg-white border border-warmBorder text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition"
+                >
+                <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <button id="clearSearch" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer" title="پاک کردن جستجو">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- محتوای اصلی -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+        <!-- پیام عدم وجود نتیجه در جستجو -->
+        <div id="noResults" class="hidden text-center py-12 bg-white rounded-2xl border border-warmBorder">
+            <p class="text-slate-600 font-medium">هیچ موردی مطابق با جستجوی شما پیدا نشد.</p>
+            <button onclick="resetSearch()" class="mt-3 px-4 py-1.5 rounded-lg bg-amber-50 text-accent text-sm font-medium hover:bg-amber-100 transition cursor-pointer">نمایش همه بخش‌ها</button>
+        </div>
+
+        <!-- بخش ۱: قوانین و سیاست‌های کلی نمره‌دهی -->
+        <section id="policies" class="scroll-mt-24 section-block">
+            <div class="flex items-center gap-3 mb-5">
+                <span class="w-1.5 h-7 rounded-full bg-accent"></span>
+                <h2 class="text-xl font-bold text-ink">قوانین و سیاست‌های کلی نمره‌دهی</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="searchable-item print-break-avoid bg-white p-5 rounded-2xl border border-warmBorder shadow-sm">
+                    <h3 class="font-bold text-ink flex items-center gap-2 mb-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        تصحیح دستی و منطق‌محور
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        تعداد دقیق فاصله‌ها (<span class="font-mono text-xs bg-slate-100 px-1 rounded">Space</span>)، تراز بودن کاراکتر به کاراکتر یا چاپ شدن/نشدن پرامپت هیچ کسر نمره‌ای ندارد؛ صرفاً <strong>درستی منطق</strong> و خوانا بودن خروجی ملاک است.
+                    </p>
+                </div>
+
+                <div class="searchable-item print-break-avoid bg-white p-5 rounded-2xl border border-warmBorder shadow-sm">
+                    <h3 class="font-bold text-ink flex items-center gap-2 mb-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                        سیاست استفاده از هوش مصنوعی (AI)
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        استفاده از هوش مصنوعی مجاز و طبیعی است. کسر نمره در ستون ۱۲ فقط زمانی است که دانشجو کد را نخوانده باشد و منطق کلی آن را نفهمد. نمره ستون‌های فنی صرفاً بر اساس درستی کد داده می‌شود تا <strong>جریمه دوگانه</strong> رخ ندهد.
+                    </p>
+                </div>
+
+                <div class="searchable-item print-break-avoid bg-white p-5 rounded-2xl border border-warmBorder shadow-sm">
+                    <h3 class="font-bold text-ink flex items-center gap-2 mb-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                        خط قرمزها و کتابخانه‌های آماده
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        هیپ و درخت بیان باید از پایه پیاده‌سازی شوند. استفاده از <span class="font-mono text-xs bg-rose-50 text-rose-700 px-1.5 py-0.5 rounded" dir="ltr">heapq</span> (یا PriorityQueue آماده) باعث <strong>صفر شدن ستون هیپ</strong>، و استفاده از <span class="font-mono text-xs bg-rose-50 text-rose-700 px-1.5 py-0.5 rounded" dir="ltr">eval()</span> باعث <strong>صفر شدن ستون درخت بیان</strong> می‌شود.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش ۲: تست‌های سریع و آماده اجرا -->
+        <section id="quick-tests" class="scroll-mt-24 section-block">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="w-1.5 h-7 rounded-full bg-indigo-600"></span>
+                    <h2 class="text-xl font-bold text-ink">تست‌های سریع و آماده اجرا (Quick Tests)</h2>
+                </div>
+                <span class="text-xs font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full w-fit">
+                    نکته: هر دستور FORMULA فقط ۱ بار در هر اجرا مجاز است (تست ۱ و ۲ را جداگانه اجرا کنید).
+                </span>
+            </div>
+
+            <div class="space-y-5">
+                <!-- تست ۱ -->
+                <div class="searchable-item print-break-avoid bg-white rounded-2xl border border-indigo-200/80 shadow-sm overflow-hidden">
+                    <div class="bg-indigo-50/70 px-5 py-3.5 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">تست ۱</span>
+                            <h3 class="font-bold text-ink text-sm sm:text-base">اولویت عملگرها، راست‌شرکت‌پذیری توان و چپ‌شرکت‌پذیری تقسیم</h3>
+                        </div>
+                        <span class="text-xs font-semibold text-indigo-700 bg-white px-2.5 py-1 rounded-lg border border-indigo-200">مرتبط با ستون ۱ و ۲</span>
+                    </div>
+                    <div class="p-5 space-y-4">
+                        <div class="relative">
+                            <div class="flex items-center justify-between bg-slate-800 text-slate-300 px-4 py-2 rounded-t-xl text-xs">
+                                <span class="font-mono" dir="ltr">Terminal Input</span>
+                                <button onclick="copyCode(this, 'test-code-1')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white transition cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                    <span>کپی دستور</span>
+                                </button>
+                            </div>
+                            <pre id="test-code-1" dir="ltr" class="font-mono text-xs sm:text-sm bg-slate-900 text-emerald-300 p-4 rounded-b-xl overflow-x-auto leading-relaxed">FORMULA 2 ^ 3 ^ 2 - 8 / 4 / 2
+OPEN 1 parent=0 visits=0 idle=0</pre>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-emerald-50/60 border border-emerald-200/70 rounded-xl p-4">
+                                <div class="font-bold text-emerald-900 mb-2">خروجی مورد انتظار:</div>
+                                <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+                                    <li>امتیاز تب <span class="font-mono font-bold">T1</span> باید دقیقاً <strong class="text-emerald-700 font-mono text-base">511</strong> باشد (<span class="font-mono text-xs" dir="ltr">512 - 1 = 511</span>).</li>
+                                    <li>میان‌ترتیب (Inorder): <br><code dir="ltr" class="font-mono text-xs bg-white px-2 py-1 rounded border border-emerald-200 inline-block mt-1">((2 ^ (3 ^ 2)) - ((8 / 4) / 2))</code></li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                                <div class="font-bold text-ink mb-2">جدول عیب‌یابی سریع (در ۳ ثانیه):</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                    <div class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
+                                        <span class="font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">511</span>
+                                        <span class="text-slate-700">هر دو قانون کاملاً درست</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
+                                        <span class="font-mono font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">63</span>
+                                        <span class="text-slate-700">توان اشتباه (چپ‌شرکت‌پذیر)</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
+                                        <span class="font-mono font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">508</span>
+                                        <span class="text-slate-700">تقسیم اشتباه (راست‌شرکت‌پذیر)</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
+                                        <span class="font-mono font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded">60</span>
+                                        <span class="text-slate-700">هر دو قانون اشتباه</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تست ۲ -->
+                <div class="searchable-item print-break-avoid bg-white rounded-2xl border border-indigo-200/80 shadow-sm overflow-hidden">
+                    <div class="bg-indigo-50/70 px-5 py-3.5 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">تست ۲</span>
+                            <h3 class="font-bold text-ink text-sm sm:text-base">بررسی قرینه یگانی (Unary Minus) و ترکیب با ضرب</h3>
+                        </div>
+                        <span class="text-xs font-semibold text-indigo-700 bg-white px-2.5 py-1 rounded-lg border border-indigo-200">مرتبط با ستون ۱ و ۲</span>
+                    </div>
+                    <div class="p-5 space-y-4">
+                        <div class="relative">
+                            <div class="flex items-center justify-between bg-slate-800 text-slate-300 px-4 py-2 rounded-t-xl text-xs">
+                                <span class="font-mono" dir="ltr">Terminal Input</span>
+                                <button onclick="copyCode(this, 'test-code-2')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white transition cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                    <span>کپی دستور</span>
+                                </button>
+                            </div>
+                            <pre id="test-code-2" dir="ltr" class="font-mono text-xs sm:text-sm bg-slate-900 text-emerald-300 p-4 rounded-b-xl overflow-x-auto leading-relaxed">FORMULA 3 * -2 + 10
+OPEN 1 parent=0 visits=0 idle=0</pre>
+                        </div>
+                        <div class="bg-emerald-50/60 border border-emerald-200/70 rounded-xl p-4 text-sm text-slate-700">
+                            <ul class="space-y-1.5 list-disc list-inside">
+                                <li>امتیاز تب <span class="font-mono font-bold">T1</span> باید دقیقاً <strong class="text-emerald-700 font-mono text-base">4</strong> باشد.</li>
+                                <li>در پیمایش‌ها، قرینه عدد ۲ باید با گره تک‌فرزند <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">neg</code> نمایش داده شود (مثلاً پیش‌ترتیب: <code dir="ltr" class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">+ * 3 neg 2 10</code>).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تست ۳ -->
+                <div class="searchable-item print-break-avoid bg-white rounded-2xl border border-indigo-200/80 shadow-sm overflow-hidden">
+                    <div class="bg-indigo-50/70 px-5 py-3.5 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">تست ۳</span>
+                            <h3 class="font-bold text-ink text-sm sm:text-base">سناریوی کامل هیپ، CLOSE، BOOST، IDLE و تب مسدود (نمونه ۱ سند)</h3>
+                        </div>
+                        <span class="text-xs font-semibold text-indigo-700 bg-white px-2.5 py-1 rounded-lg border border-indigo-200">مرتبط با ستون ۳، ۴، ۵ و ۶</span>
+                    </div>
+                    <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-6">
+                            <div class="flex items-center justify-between bg-slate-800 text-slate-300 px-4 py-2 rounded-t-xl text-xs">
+                                <span class="font-mono" dir="ltr">Terminal Input</span>
+                                <button onclick="copyCode(this, 'test-code-3')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white transition cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                    <span>کپی کل سناریو</span>
+                                </button>
+                            </div>
+                            <pre id="test-code-3" dir="ltr" class="font-mono text-xs bg-slate-900 text-emerald-300 p-4 rounded-b-xl overflow-x-auto leading-relaxed">FORMULA visits * 3 - idle
+OPEN 1 parent=0 visits=1 idle=20
+OPEN 2 parent=1 visits=3 idle=4
+OPEN 3 parent=0 visits=2 idle=30
+OPEN 4 parent=0 visits=4 idle=10
+CLOSE 4
+CLOSE 3
+OPEN 5 parent=0 visits=1 idle=40
+BOOST 5 50
+IDLE 10
+LIST
+SUSPEND 2
+LIST
+OPEN 6 parent=5 visits=2 idle=1
+SUSPEND 5
+END</pre>
+                        </div>
+                        <div class="lg:col-span-6 flex flex-col justify-center bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm">
+                            <div class="font-bold text-ink mb-3">نکات کلیدی برای چک کردن در این تست:</div>
+                            <ul class="space-y-3 text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">۱</span>
+                                    <span>پس از <code class="font-mono text-xs bg-white px-1 rounded border">BOOST 5 50</code> و <code class="font-mono text-xs bg-white px-1 rounded border">IDLE 10</code>، امتیاز تب‌ها باید این‌گونه باشد: <strong dir="ltr" class="font-mono text-ink">T1=-27 | T2=-5 | T5=3</strong> (نشانه حفظ شدن bonus).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">۲</span>
+                                    <span>در <code class="font-mono text-xs bg-white px-1 rounded border">SUSPEND 2</code>: با اینکه T1 امتیاز کمتری (-27) دارد، ولی چون فرزند فعال (T2) دارد مسدود است؛ پس باید <strong>اول T2 و بعد T1</strong> تعلیق شود.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">۳</span>
+                                    <span>در <code class="font-mono text-xs bg-white px-1 rounded border">SUSPEND 5</code>: اول <strong>T6</strong> و بعد <strong>T5</strong> تعلیق می‌شوند و سپس پیام <code dir="ltr" class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">No more active tabs</code> چاپ می‌شود.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تست ۴ -->
+                <div class="searchable-item print-break-avoid bg-white rounded-2xl border border-indigo-200/80 shadow-sm overflow-hidden">
+                    <div class="bg-indigo-50/70 px-5 py-3.5 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">تست ۴</span>
+                            <h3 class="font-bold text-ink text-sm sm:text-base">چک‌لیست مدیریت خطاها و تقسیم بر صفر در IDLE</h3>
+                        </div>
+                        <span class="text-xs font-semibold text-indigo-700 bg-white px-2.5 py-1 rounded-lg border border-indigo-200">مرتبط با ستون ۷</span>
+                    </div>
+                    <div class="p-5 text-sm text-slate-700">
+                        <p class="mb-3 text-slate-600">این موارد را تست کنید و مطمئن شوید برنامه با <strong>Stack Trace کرش نمی‌کند</strong> و پیام خطای خوانا می‌دهد:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <span class="font-bold text-ink block mb-1">۱. فرمول نامعتبر:</span>
+                                دادن فرمولی مثل <code dir="ltr" class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">FORMULA visits + * 2</code> باید خطا بدهد و اجازه دهد دوباره <code class="font-mono text-xs">FORMULA</code> معتبر وارد کنیم.
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <span class="font-bold text-ink block mb-1">۲. خطای شناسه و مادر:</span>
+                                باز کردن تب با شناسه تکراری (یا قبلاً بسته‌شده) یا مادری که وجود ندارد / تعلیق شده است.
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <span class="font-bold text-ink block mb-1">۳. BOOST روی تب تعلیق‌شده:</span>
+                                اجرای دستور <code class="font-mono text-xs">BOOST</code> روی تبی که قبلاً تعلیق شده باید خطا بدهد و امتیازش تغییر نکند.
+                            </div>
+                            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+                                <span class="font-bold text-amber-900 block mb-1">۴. تقسیم بر صفر در IDLE (مهم):</span>
+                                با فرمول <code dir="ltr" class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">visits / (idle - 10)</code> اگر <code class="font-mono text-xs">IDLE</code> مخرج حتی یک تب را صفر کند، باید خطا بدهد و <strong>هیچ تغییری روی idle هیچ‌یک از تب‌ها اعمال نشود</strong> (تغییر نیمه‌کاره ممنوع).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش ۳: معیارهای نمره‌دهی بخش اصلی (۱۰۰ نمره) -->
+        <section id="core-rubric" class="scroll-mt-24 section-block">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="w-1.5 h-7 rounded-full bg-blue-600"></span>
+                    <h2 class="text-xl font-bold text-ink">معیارهای نمره‌دهی بخش اصلی</h2>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold">جمع کل: ۱۰۰ نمره (ستون‌های ۱ تا ۸)</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- ستون ۱ -->
+                <article class="searchable-item print-break-avoid bg-white rounded-2xl border border-warmBorder shadow-sm p-5 flex flex-col">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center shrink-0">۱</span>
+                            <h3 class="font-bold text-ink">درخت بیان و اولویت/قرینه</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">۱۸ نمره</span>
+                    </div>
+                    <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 mb-3 leading-relaxed">
+                        مطمئن شوید دانشجو واقعاً ساختار درختی با گره‌ها (Node) ساخته است. استفاده از <code class="font-mono text-rose-700">eval()</code> یا محاسبه مستقیم روی رشته بدون درخت = <strong>صفر کل ستون</strong>.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 flex-1">
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>اولویت <code class="font-mono text-xs">* /</code> بر <code class="font-mono text-xs">+ -</code> و اعمال درست پرانتزها</span>
+                            <span class="font-bold text-blue-700 shrink-0">۵ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>عملگر توان <code class="font-mono text-xs">^</code> راست‌شرکت‌پذیر (<code dir="ltr" class="font-mono text-xs">2^3^2 = 512</code>)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۴ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>پشتیبانی از قرینه یگانی (مثل <code dir="ltr" class="font-mono text-xs">3 * -2</code> و <code dir="ltr" class="font-mono text-xs">-(...)</code>)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۴ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>ارزیابی دقیق، چپ‌شرکت‌پذیری (<code dir="ltr" class="font-mono text-xs">8/4/2 = 1</code>) و اعشار</span>
+                            <span class="font-bold text-blue-700 shrink-0">۳ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span>پیاده‌سازی ساختار درخت از پایه</span>
+                            <span class="font-bold text-blue-700 shrink-0">۲ نمره</span>
+                        </li>
+                    </ul>
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-500">
+                        نکته: در صورت غلط بودن هر بند، فقط نمره همان بند کسر شود.
+                    </div>
+                </article>
+
+                <!-- ستون ۲ -->
+                <article class="searchable-item print-break-avoid bg-white rounded-2xl border border-warmBorder shadow-sm p-5 flex flex-col">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center shrink-0">۲</span>
+                            <h3 class="font-bold text-ink">پیمایش‌های درخت</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">۸ نمره</span>
+                    </div>
+                    <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 mb-3 leading-relaxed">
+                        خروجی سه پیمایش بلافاصله بعد از <code class="font-mono">FORMULA</code> چاپ می‌شود. ترتیب توکن‌ها و پرانتزگذاری در میان‌ترتیب مهم است، اما تعداد فاصله‌ها مهم نیست.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 flex-1">
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>پیمایش پیش‌ترتیب (Preorder)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۲ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>پیمایش میان‌ترتیب (Inorder) با پرانتزگذاری کامل برای هر عملگر</span>
+                            <span class="font-bold text-blue-700 shrink-0">۳ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>پیمایش پس‌ترتیب (Postorder)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۲ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span>نمایش صحیح قرینه با نام <code class="font-mono text-xs">neg</code> در جای درست (<code dir="ltr" class="font-mono text-xs">neg x</code> / <code dir="ltr" class="font-mono text-xs">(-x)</code> / <code dir="ltr" class="font-mono text-xs">x neg</code>)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۱ نمره</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- ستون ۳ -->
+                <article class="searchable-item print-break-avoid bg-white rounded-2xl border border-warmBorder shadow-sm p-5 flex flex-col">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center shrink-0">۳</span>
+                            <h3 class="font-bold text-ink">هیپ کمینه و OPEN / CLOSE / BOOST</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">۲۰ نمره</span>
+                    </div>
+                    <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 mb-3 leading-relaxed">
+                        هیپ باید از پایه با آرایه/لیست پیاده‌سازی شود (<code class="font-mono text-rose-700">heapq</code> = صفر کل ستون). در برابری امتیاز، تب با شناسه (<code class="font-mono">id</code>) کوچک‌تر اولویت دارد.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 flex-1">
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>پیاده‌سازی هیپ از پایه با مقایسه تاپل <code dir="ltr" class="font-mono text-xs">(score, id)</code></span>
+                            <span class="font-bold text-blue-700 shrink-0">۴ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>عملیات <code class="font-mono text-xs">push</code> و <code class="font-mono text-xs">pop</code> با <code class="font-mono text-xs">sift-up</code> و <code class="font-mono text-xs">sift-down</code> درست</span>
+                            <span class="font-bold text-blue-700 shrink-0">۴ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span><code class="font-mono text-xs">CLOSE</code> (حذف از وسط هیپ): جایگزینی با آخر آرایه و حرکت به بالا <strong>یا</strong> پایین</span>
+                            <span class="font-bold text-blue-700 shrink-0">۵ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span><code class="font-mono text-xs">BOOST</code>: جابه‌جایی درست با sift یا ساخت دوباره کل هیپ (هر دو کامل)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۵ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span>پایداری و حفظ ویژگی هیپ پس از دنباله‌ای از دستورات</span>
+                            <span class="font-bold text-blue-700 shrink-0">۲ نمره</span>
+                        </li>
+                    </ul>
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 text-xs text-amber-800 bg-amber-50/60 p-2 rounded-lg">
+                        <strong>راهنمای نصف نمره:</strong> اگر در CLOSE یا BOOST فقط حرکت به پایین (نه بالا) پیاده شده باشد و در برخی حالت‌ها هیپ خراب شود، نصف نمره آن بند داده شود.
+                    </div>
+                </article>
+
+                <!-- ستون ۴ -->
+                <article class="searchable-item print-break-avoid bg-white rounded-2xl border border-warmBorder shadow-sm p-5 flex flex-col">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center shrink-0">۴</span>
+                            <h3 class="font-bold text-ink">دستور IDLE و الگوریتم heapify</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">۸ نمره</span>
+                    </div>
+                    <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 mb-3 leading-relaxed">
+                        هدف آموزشی این دستور درک تفاوت بازسازی هیپ از پایین به بالا در زمان <span class="font-mono" dir="ltr">O(n)</span> نسبت به درج مجدد در <span class="font-mono" dir="ltr">O(n log n)</span> است.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 flex-1">
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>افزایش <code class="font-mono text-xs">idle</code> فقط برای تب‌های <strong>فعال</strong> و محاسبه مجدد با حفظ <code class="font-mono text-xs">bonus</code></span>
+                            <span class="font-bold text-blue-700 shrink-0">۳ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>بازسازی با <code class="font-mono text-xs">heapify</code> از <code dir="ltr" class="font-mono text-xs">n//2 - 1</code> تا <code class="font-mono text-xs">0</code> در <span class="font-mono text-xs" dir="ltr">O(n)</span></span>
+                            <span class="font-bold text-blue-700 shrink-0">۴ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span>پشتیبانی از مقدار <code class="font-mono text-xs">m</code> برابر صفر یا اعشاری</span>
+                            <span class="font-bold text-blue-700 shrink-0">۱ نمره</span>
+                        </li>
+                    </ul>
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 text-xs text-amber-800 bg-amber-50/60 p-2 rounded-lg">
+                        <strong>نکته:</strong> اگر به جای heapify همه عناصر را حذف و دوباره درج کرده باشد (<span class="font-mono" dir="ltr">O(n log n)</span>)، حداکثر <strong>۲ از ۴</strong> بگیرد؛ اگر هیپ خراب شود صفر.
+                    </div>
+                </article>
+
+                <!-- ستون ۵ -->
+                <article class="searchable-item print-break-avoid bg-white rounded-2xl border border-warmBorder shadow-sm p-5 flex flex-col">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center shrink-0">۵</span>
+                            <h3 class="font-bold text-ink">مدیریت وابستگی‌ها و دستور SUSPEND</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">۲۰ نمره</span>
+                    </div>
+                    <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 mb-3 leading-relaxed">
+                        هیچ تبی تا وقتی حداقل یک فرزند فعال دارد نباید تعلیق شود. تب‌های تعلیق‌شده یا بسته‌شده مانع تعلیق مادر نیستند.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 flex-1">
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>نگهداری شمارنده فرزند فعال (یا معادل) و به‌روزرسانی در OPEN / CLOSE / SUSPEND</span>
+                            <span class="font-bold text-blue-700 shrink-0">۶ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>انتخاب کمترین <code dir="ltr" class="font-mono text-xs">(score, id)</code> در میان تب‌های <strong>مجاز</strong> به تعلیق</span>
+                            <span class="font-bold text-blue-700 shrink-0">۵ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>مدیریت تب‌های مسدود (کنار گذاشتن موقت و بازگرداندن بدون حلقه بی‌نهایت یا گم‌شدن)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۵ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>هنگام بستن مادر (<code class="font-mono text-xs">CLOSE</code>)، همه فرزندانش بدون مادر شوند (<code dir="ltr" class="font-mono text-xs">parent=0</code>)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۲ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span>حالت <code class="font-mono text-xs">k</code> بزرگ‌تر از تب‌های فعال (پیام <code dir="ltr" class="font-mono text-xs">No more active tabs</code> و شمارنده <code class="font-mono text-xs">i</code>)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۲ نمره</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- ستون ۶ -->
+                <article class="searchable-item print-break-avoid bg-white rounded-2xl border border-warmBorder shadow-sm p-5 flex flex-col">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center shrink-0">۶</span>
+                            <h3 class="font-bold text-ink">قالب خروجی و جلسه تعاملی</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">۸ نمره</span>
+                    </div>
+                    <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 mb-3 leading-relaxed">
+                        سخت‌گیری روی فاصله‌های اضافی یا کاراکترهای تراز نکنید؛ خروجی باید از نظر اطلاعاتی کامل، تمیز و قابل فهم باشد.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 flex-1">
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>اجرای درست هر دو نمونه سند از نظر منطق و نتایج</span>
+                            <span class="font-bold text-blue-700 shrink-0">۴ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>خروجی خوانای <code class="font-mono text-xs">LIST</code> (تفکیک Active و Suspended، امتیاز، مادر و <code class="font-mono text-xs">none</code>)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۲ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>نمایش منطقی اعداد (گرد دو رقم اعشار، <code class="font-mono text-xs">7</code> نه <code class="font-mono text-xs">7.000001</code>، بدون <code class="font-mono text-xs">-0</code>)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۱ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span>شروع برنامه بدون تب و پایان تمیز با <code class="font-mono text-xs">END</code> یا پایان ورودی (EOF)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۱ نمره</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- ستون ۷ -->
+                <article class="searchable-item print-break-avoid bg-white rounded-2xl border border-warmBorder shadow-sm p-5 flex flex-col">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center shrink-0">۷</span>
+                            <h3 class="font-bold text-ink">مدیریت خطاها</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">۸ نمره</span>
+                    </div>
+                    <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 mb-3 leading-relaxed">
+                        در حالت تعاملی هیچ خطایی نباید باعث بسته شدن ناگهانی برنامه (کرش با Stack Trace) شود؛ در صورت کرش، نمره همان بند صفر می‌شود.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 flex-1">
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>خطای نحوی در فرمول (نمایش خطا، تعیین‌نشده ماندن و امکان ورود مجدد)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۲ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>خطاهای <code class="font-mono text-xs">OPEN</code> (شناسه تکراری/بسته‌شده، مادر ناموجود، مقدار منفی، قبل از FORMULA)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۲ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>خطاهای <code class="font-mono text-xs">CLOSE</code>/<code class="font-mono text-xs">BOOST</code> ناموجود، BOOST تب تعلیق‌شده، <code class="font-mono text-xs">k</code>/<code class="font-mono text-xs">m</code> نامعتبر</span>
+                            <span class="font-bold text-blue-700 shrink-0">۲ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span>خطاهای ریاضی (تقسیم بر صفر، توان نامعتبر) و عدم تغییر نیمه‌کاره در <code class="font-mono text-xs">IDLE</code></span>
+                            <span class="font-bold text-blue-700 shrink-0">۲ نمره</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- ستون ۸ -->
+                <article class="searchable-item print-break-avoid bg-white rounded-2xl border border-warmBorder shadow-sm p-5 flex flex-col">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-sm flex items-center justify-center shrink-0">۸</span>
+                            <h3 class="font-bold text-ink">کیفیت کد و طراحی شیءگرا</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shrink-0">۱۰ نمره</span>
+                    </div>
+                    <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 mb-3 leading-relaxed">
+                        کد باید ماژولار، تمیز و دارای کلاس‌بندی منطقی باشد، نه یک فایل درهم‌ریخته از توابع سراسری.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 flex-1">
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>کلاس‌های مناسب (<code class="font-mono text-xs">Tab</code>، گره‌های درخت با <code class="font-mono text-xs">evaluate</code> چندریختی، <code class="font-mono text-xs">MinHeap</code> و مدیر جلسه)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۴ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>جداسازی داده‌ساختارها از منطق برنامه و پرهیز از تکرار کد</span>
+                            <span class="font-bold text-blue-700 shrink-0">۲ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>نام‌گذاری معنادار، دندانه‌گذاری استاندارد و خوانایی کد</span>
+                            <span class="font-bold text-blue-700 shrink-0">۲ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span>اجرا و تست آسان برنامه (دارای راهنما یا ساختار اجرای مشخص)</span>
+                            <span class="font-bold text-blue-700 shrink-0">۲ نمره</span>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- بخش ۴: معیارهای بخش امتیازی (حداکثر ۳۰ نمره) -->
+        <section id="bonus-rubric" class="scroll-mt-24 section-block">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="w-1.5 h-7 rounded-full bg-emerald-600"></span>
+                    <h2 class="text-xl font-bold text-ink">معیارهای بخش امتیازی</h2>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">حداکثر ۳۰ نمره (ستون‌های ۹ تا ۱۱)</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- ستون ۹ -->
+                <article class="searchable-item print-break-avoid bg-white rounded-2xl border border-emerald-200/80 shadow-sm p-5 flex flex-col">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-sm flex items-center justify-center shrink-0">۹</span>
+                            <h3 class="font-bold text-ink">هیپ با اندیس (Indexed Heap)</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold shrink-0">۱۰ نمره</span>
+                    </div>
+                    <p class="text-xs text-slate-600 bg-emerald-50/50 p-3 rounded-xl border border-emerald-100 mb-3 leading-relaxed">
+                        هدف حذف جستجوی خطی <span class="font-mono" dir="ltr">O(n)</span> در <code class="font-mono">CLOSE</code> و <code class="font-mono">BOOST</code> و رساندن آن‌ها به <span class="font-mono" dir="ltr">O(log n)</span> است.
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 flex-1">
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>ذخیره اندیس فعلی در شیء تب و به‌روزرسانی در هر <code class="font-mono text-xs">swap</code></span>
+                            <span class="font-bold text-emerald-700 shrink-0">۵ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>حذف جستجوی خطی داخل هیپ در <code class="font-mono text-xs">CLOSE</code> و <code class="font-mono text-xs">BOOST</code></span>
+                            <span class="font-bold text-emerald-700 shrink-0">۳ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span>ارائه تست درستی پس از دنباله عملیات</span>
+                            <span class="font-bold text-emerald-700 shrink-0">۲ نمره</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- ستون ۱۰ -->
+                <article class="searchable-item print-break-avoid bg-white rounded-2xl border border-emerald-200/80 shadow-sm p-5 flex flex-col">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-sm flex items-center justify-center shrink-0">۱۰</span>
+                            <h3 class="font-bold text-ink">هیپ فیبوناچی و تحلیل عملکرد</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold shrink-0">۱۰ نمره</span>
+                    </div>
+                    <p class="text-xs text-slate-600 bg-emerald-50/50 p-3 rounded-xl border border-emerald-100 mb-3 leading-relaxed">
+                        هدف درک ساختار پیشرفته و تحلیل صادقانه است؛ لزوماً هیپ فیبوناچی در این پروژه سریع‌تر نمی‌شود (چون مزیت <span class="font-mono" dir="ltr">O(1)</span> سرشکن فقط برای کاهش امتیاز است و افزایش امتیاز نیازمند حذف و درج است).
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-700 flex-1">
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>پیاده‌سازی درست درج، کمینه، حذف کمینه با ادغام (Consolidate) و کاهش کلید با بریدن/علامت‌گذاری</span>
+                            <span class="font-bold text-emerald-700 shrink-0">۵ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>جایگزینی در پروژه با خروجی یکسان</span>
+                            <span class="font-bold text-emerald-700 shrink-0">۲ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5">
+                            <span>بنچمارک روی تعداد زیادی دستور و مقایسه با هیپ دودویی</span>
+                            <span class="font-bold text-emerald-700 shrink-0">۱ نمره</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span>تحلیل علمی و صادقانه نتیجه</span>
+                            <span class="font-bold text-emerald-700 shrink-0">۲ نمره</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- ستون ۱۱ -->
+                <article class="searchable-item print-break-avoid bg-white rounded-2xl border border-emerald-200/80 shadow-sm p-5 flex flex-col">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-sm flex items-center justify-center shrink-0">۱۱</span>
+                            <h3 class="font-bold text-ink">خلاقیت و تسلط در ارائه</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold shrink-0">۱۰ نمره</span>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed flex-1">
+                        پیاده‌سازی ایده‌های خلاقانه و مرتبط با مباحث پروژه (با هماهنگی قبلی دستیاران) و یا تسلط بالا، ارائه شفاف، مستندسازی خوب و پاسخ‌گویی دقیق به ساختار پروژه.
+                    </p>
+                    <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
+                        <div>• نمره‌دهی از <strong>۰ تا ۱۰</strong> بر اساس ارزش فنی ایده و کیفیت ارائه.</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- بخش ۵: ستون ۱۲ - عدم تسلط و کپی کورکورانه -->
+        <section id="penalty-rubric" class="scroll-mt-24 section-block">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="w-1.5 h-7 rounded-full bg-rose-600"></span>
+                    <h2 class="text-xl font-bold text-ink">ستون ۱۲: عدم تسلط و کپی کورکورانه</h2>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold">۰ تا منفی (دستی و با علامت منفی وارد شود)</span>
+            </div>
+
+            <div class="searchable-item print-break-avoid bg-white rounded-2xl border-2 border-rose-200 shadow-sm overflow-hidden">
+                <div class="bg-rose-50/80 px-5 py-4 border-b border-rose-100">
+                    <p class="text-sm text-rose-950 font-medium leading-relaxed">
+                        <strong>اصل مهم:</strong> استفاده از ابزارهای هوش مصنوعی برای نوشتن کد کاملاً مجاز است؛ معیار کسر نمره فقط <strong>عدم درک کد و ایده‌های اصلی</strong> توسط دانشجوست.
+                    </p>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-rose-50/40 border border-rose-100">
+                            <div class="text-rose-700 font-extrabold text-lg mb-1" dir="ltr">-5 تا -20</div>
+                            <div class="font-bold text-ink text-sm mb-1">ضعف جزئی در توضیح</div>
+                            <p class="text-xs text-slate-600 leading-relaxed">دانشجو کلیت پروژه را می‌فهمد اما در توضیح برخی بخش‌های کلیدی کد یا ایده‌های اصلی ضعف دارد.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200">
+                            <div class="text-rose-700 font-extrabold text-lg mb-1" dir="ltr">-30 تا -60</div>
+                            <div class="font-bold text-ink text-sm mb-1">ناتوانی در توضیح منطق کلی</div>
+                            <p class="text-xs text-slate-600 leading-relaxed">مشخص است دانشجو کد را صرفاً تحویل گرفته و اصلاً نخوانده است و نمی‌تواند جریان اجرای برنامه را شرح دهد.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-rose-100/70 border border-rose-300">
+                            <div class="text-rose-800 font-extrabold text-lg mb-1" dir="ltr">-50 تا -100</div>
+                            <div class="font-bold text-ink text-sm mb-1">کپی کامل یا کورکورانه</div>
+                            <p class="text-xs text-slate-700 leading-relaxed">کپی کامل از دانشجوی دیگر یا کپی کورکورانه بدون هیچ‌گونه شناختی از ساختار و عملکرد کد.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950 leading-relaxed">
+                        <strong>قاعده عدم جریمه دوگانه:</strong> ضعف تسلط فقط در همین ستون کسر شود و نمره ستون‌های ۱ تا ۱۱ صرفاً بر اساس عملکرد فنی کد ثبت شود. اگر دانشجو از روی کد خودش توضیح داد یا اشتباه جزئی کرد ولی منطق را می‌فهمید، کسری نیاورید.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- فوتر -->
+    <footer class="border-t border-warmBorder bg-white mt-12 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto px-4 space-y-1.5">
+            <div>راهنمای نمره‌دهی پروژه دوم درس داده‌ساختارها و الگوریتم‌ها (TabFlow-Suspend) — مخصوص  دستیاران آموزشی </div>
+            <div class="text-slate-400"> دستیاران آموزشی: یاسین اکبرپور، اشکان مارالی، سینا حقگو، هلیا رجبی، فربد خلیلی</div>
+        </div>
+    </footer>
+
+    <!-- اسکریپت‌های کپی دستور و جستجوی زنده -->
+    <script>
+        /**
+         * کپی کردن متن بلوک کد با استفاده از execCommand برای سازگاری کامل با iFrame
+         */
+        function copyCode(button, targetId) {
+            const codeElement = document.getElementById(targetId);
+            if (!codeElement) return;
+
+            const textToCopy = codeElement.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                const span = button.querySelector('span');
+                const originalText = span.innerText;
+                span.innerText = 'کپی شد!';
+                button.classList.remove('bg-slate-700', 'hover:bg-slate-600');
+                button.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+
+                setTimeout(() => {
+                    span.innerText = originalText;
+                    button.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+                    button.classList.add('bg-slate-700', 'hover:bg-slate-600');
+                }, 1800);
+            } catch (err) {
+                console.error('Copy failed:', err);
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        /**
+         * جستجوی زنده در کارت‌های راهنما و تست‌ها
+         */
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearch');
+        const searchableItems = document.querySelectorAll('.searchable-item');
+        const sections = document.querySelectorAll('.section-block');
+        const noResults = document.getElementById('noResults');
+
+        function performSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            clearSearchBtn.classList.toggle('hidden', query === '');
+
+            let totalVisible = 0;
+
+            sections.forEach(section => {
+                const itemsInSection = section.querySelectorAll('.searchable-item');
+                let visibleInSection = 0;
+
+                itemsInSection.forEach(item => {
+                    const text = item.innerText.toLowerCase();
+                    if (query === '' || text.includes(query)) {
+                        item.classList.remove('hidden');
+                        visibleInSection++;
+                        totalVisible++;
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+
+                section.classList.toggle('hidden', visibleInSection === 0);
+            });
+
+            noResults.classList.toggle('hidden', totalVisible > 0);
+        }
+
+        function resetSearch() {
+            searchInput.value = '';
+            performSearch();
+            searchInput.focus();
+        }
+
+        searchInput.addEventListener('input', performSearch);
+        clearSearchBtn.addEventListener('click', resetSearch);
+    </script>
+</body>
+</html>
